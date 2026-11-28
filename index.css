@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, "MS Gothic", monospace;
+
+  /* ワークベンチ本体: 青みのあるスレート。色はデータと状態のためにとっておく */
+  --color-bench: #1b2231;
+  --color-panel: #232c3f;
+  --color-plate: #2e3a54;
+  --color-rail: #3b4965;
+  --color-paper: #e7ebf4;
+  --color-haze: #9aa9c4;
+
+  /* リソースモニター（タスクマネージャーの系統色） */
+  --color-cpu: #3da3ea;
+  --color-mem: #b96fe0;
+  --color-disk: #6fc552;
+  --color-write: #f0963c;
+
+  --color-ok: #5ed19a;
+  --color-warn: #f5c04a;
+  --color-bad: #ff6f7d;
+
+  /* BIOS 画面（EGA 16 色の青・灰・黄・シアン） */
+  --color-ega-blue: #0000aa;
+  --color-ega-gray: #aaaaaa;
+  --color-ega-yellow: #ffff55;
+  --color-ega-cyan: #55ffff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-bench);
+  color: var(--color-paper);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rail) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cpu);
+  outline-offset: 1px;
+}
+
+/* ---- ボタン / タブ ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-rail);
+  border-radius: 3px;
+  background: var(--color-plate);
+  color: var(--color-paper);
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--color-haze);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-cpu);
+  border-color: var(--color-cpu);
+  color: #06131f;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #66b9f2;
+  border-color: #66b9f2;
+}
+.btn-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-haze);
+}
+.btn-quiet:hover:not(:disabled) {
+  color: var(--color-paper);
+  border-color: var(--color-rail);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-haze);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover {
+  color: var(--color-paper);
+}
+.tab[aria-selected="true"] {
+  color: var(--color-paper);
+  background: var(--color-plate);
+  box-shadow: inset 0 -2px 0 var(--color-cpu);
+}
+
+.field {
+  background: var(--color-bench);
+  color: var(--color-paper);
+  border: 1px solid var(--color-rail);
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+  font: inherit;
+}
+
+/* ---- VM 画面 ---- */
+.gl-on canvas[data-role="v86"] {
+  position: absolute !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- BIOS ---- */
+.bios {
+  font-family: var(--font-mono);
+}
+.bios-in {
+  background: #00006e;
+  color: #fff;
+  border: 1px solid var(--color-ega-gray);
+  border-radius: 0;
+  padding: 1px 8px;
+  min-height: 1.75rem;
+  font: inherit;
+}
+.bios-in:focus {
+  outline: 0;
+  border-color: var(--color-ega-yellow);
+  background: #000090;
+}
+.bios-btn {
+  background: transparent;
+  color: var(--color-ega-gray);
+  border: 1px solid var(--color-ega-gray);
+  border-radius: 0;
+  padding: 1px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.bios-btn:hover:not(:disabled),
+.bios-btn:focus-visible {
+  background: var(--color-ega-gray);
+  color: var(--color-ega-blue);
+  outline: 0;
+}
+.bios-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bios-tab {
+  padding: 1px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ega-gray);
+  font: inherit;
+  cursor: pointer;
+}
+.bios-tab:hover {
+  color: #fff;
+}
+.bios-tab[aria-selected="true"] {
+  background: var(--color-ega-gray);
+  color: var(--color-ega-blue);
+}
+.bios input[type="range"] {
+  accent-color: var(--color-ega-yellow);
+}
+.bios :focus-visible {
+  outline: 2px solid var(--color-ega-yellow);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none !important;
+  }
+}
